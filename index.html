@@ -72,7 +72,7 @@ h1 {
 }
 .unit span { color: #cbd5e1; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; }
 .clock-label { margin: 10px 0 0; color: var(--muted); font-weight: 600; }
-.slate { display: grid; grid-template-columns: minmax(0, 280px); gap: 8px; margin: 18px 0 0; }
+.slate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; }
 .game {
   position: relative;
   overflow: hidden;
@@ -162,6 +162,7 @@ table.standings.season td.place-3 { background: #7a5840; color: #f6eadf; }
 @keyframes row-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { tbody tr { animation: none; } }
 @media (max-width: 900px) {
+  .slate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-top { display: block; }
   .clock-wrap { margin-top: 18px; text-align: left; }
   .clock { justify-content: flex-start; }
@@ -230,8 +231,8 @@ table.standings.season td.place-3 { background: #7a5840; color: #f6eadf; }
 <div class="intro">
 <p class="kicker">Thursday through Monday</p>
 <h1>Week 12</h1>
-<p class="subtitle">NFL Week 13 · Chiefs at Rams</p>
-<p class="note">Chiefs beat the Rams 17–10, so Chiefs −1.5 and the Under 42.5 cashed, and so did Chiefs RBs. Wendel and Yaggy lead at 3. Friday through Monday aren’t posted yet.</p>
+<p class="subtitle">Friday · Conference championships</p>
+<p class="note">Friday has 14 cards. Thursday is final: Chiefs 17, Rams 10, and Wendel and Yaggy lead the week at 3. Saturday through Monday aren’t posted yet.</p>
 </div>
 <div class="clock-wrap">
     <div class="clock" id="clock" aria-label="Countdown to the next kickoff">
@@ -245,28 +246,73 @@ table.standings.season td.place-3 { background: #7a5840; color: #f6eadf; }
 </div>
 <p class="form-links"><a class="form-link" href="https://docs.google.com/forms/d/1FeaNC3L0y-hSY0nJIyZ6F35-BUop-3nqwL2fqTTWGvM/viewform" target="_blank" rel="noopener noreferrer">Thursday Form</a><span class="form-link soon">Friday Form</span><span class="form-link soon">Saturday Form</span><span class="form-link soon">Sunday Form</span><span class="form-link soon">Monday Form</span></p>
 <div class="slate" id="slate">
-  <article class="game" data-start="2026-12-03T20:15:00-05:00" style="--away:#E31837;--home:#003594">
+  <article class="game" data-start="2026-12-04T18:00:00-05:00" style="--away:#CC0000;--home:#002D62">
     <div class="match">
-      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/kc.png" alt="" width="32" height="32"><span>Chiefs</span></div>
+      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/55.png" alt="" width="32" height="32"><span>Jax State</span></div>
       <div class="at">@</div>
-      <div class="side home"><span>Rams</span><img src="https://a.espncdn.com/i/teamlogos/nfl/500/lar.png" alt="" width="32" height="32"></div>
+      <div class="side home"><span>Liberty</span><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png" alt="" width="32" height="32"></div>
     </div>
-    <p class="when"><span>Chiefs −1.5</span><span>8:15 PM ET</span><span>Prime Video</span></p>
-    <p class="state">Final 17–10</p>
+    <p class="when"><span>Jax State +11.5</span><span>6:00 PM ET</span><span>CBSSN</span></p>
+    <p class="state"></p>
+  </article>
+  <article class="game" data-start="2026-12-04T19:00:00-05:00" style="--away:#000E2F;--home:#E84A27">
+    <div class="match">
+      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/41.png" alt="" width="32" height="32"><span>UConn</span></div>
+      <div class="at">@</div>
+      <div class="side home"><span>Illinois</span><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/356.png" alt="" width="32" height="32"></div>
+    </div>
+    <p class="when"><span>UConn +4.5</span><span>7:00 PM ET</span><span>FOX</span></p>
+    <p class="state"></p>
+  </article>
+  <article class="game" data-start="2026-12-04T19:00:00-05:00" style="--away:#002F8B;--home:#011E41">
+    <div class="match">
+      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png" alt="" width="32" height="32"><span>La. Tech</span></div>
+      <div class="at">@</div>
+      <div class="side home"><span>GA Southern</span><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/290.png" alt="" width="32" height="32"></div>
+    </div>
+    <p class="when"><span>La. Tech +3</span><span>7:00 PM ET</span><span>ESPN</span></p>
+    <p class="state"></p>
+  </article>
+  <article class="game" data-start="2026-12-04T20:00:00-05:00" style="--away:#CC0000;--home:#000000">
+    <div class="match">
+      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png" alt="" width="32" height="32"><span>Texas Tech</span></div>
+      <div class="at">vs</div>
+      <div class="side home"><span>Utah</span><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/254.png" alt="" width="32" height="32"></div>
+    </div>
+    <p class="when"><span>Texas Tech +2.5</span><span>8:00 PM ET</span><span>ABC</span></p>
+    <p class="state"></p>
+  </article>
+  <article class="game" data-start="2026-12-04T20:00:00-05:00" style="--away:#A6192E;--home:#0033A0">
+    <div class="match">
+      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/21.png" alt="" width="32" height="32"><span>SDSU</span></div>
+      <div class="at">@</div>
+      <div class="side home"><span>Boise State</span><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/68.png" alt="" width="32" height="32"></div>
+    </div>
+    <p class="when"><span>SDSU +17.5</span><span>8:00 PM ET</span><span>CBS</span></p>
+    <p class="state"></p>
+  </article>
+  <article class="game" data-start="2026-12-04T21:00:00-05:00" style="--away:#0A5640;--home:#BA0C2F">
+    <div class="match">
+      <div class="side"><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png" alt="" width="32" height="32"><span>NDSU</span></div>
+      <div class="at">@</div>
+      <div class="side home"><span>New Mexico</span><img src="https://a.espncdn.com/i/teamlogos/ncaa/500/167.png" alt="" width="32" height="32"></div>
+    </div>
+    <p class="when"><span>NDSU +9.5</span><span>9:00 PM ET</span><span>FOX</span></p>
+    <p class="state"></p>
   </article>
 </div>
 
 <section class="week-board" id="week">
   <h2>This week</h2>
   <div class="day-tabs" role="tablist">
-    <button type="button" class="day-tab active" role="tab" aria-selected="true" data-day="1" data-note="Chiefs won 17–10 and covered −1.5. The total stayed under 42.5. Chiefs RBs cashed. Wendel and Yaggy lead at 3.">Thursday <span>15</span></button>
-    <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="2" data-note="Friday form isn’t posted yet.">Friday</button>
+    <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="1" data-note="Chiefs won 17–10 and covered −1.5. The total stayed under 42.5. Chiefs RBs cashed. Wendel and Yaggy lead at 3.">Thursday <span>15</span></button>
+    <button type="button" class="day-tab active" role="tab" aria-selected="true" data-day="2" data-note="14 cards are in. Friday isn’t scored yet.">Friday <span>14</span></button>
     <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="3" data-note="Saturday form isn’t posted yet.">Saturday</button>
     <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="4" data-note="Sunday form isn’t posted yet.">Sunday</button>
     <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="5" data-note="Monday form isn’t posted yet.">Monday</button>
   </div>
-  <p class="section-note" id="day-note">Chiefs won 17–10 and covered −1.5. The total stayed under 42.5. Chiefs RBs cashed. Wendel and Yaggy lead at 3.</p>
-  <div class="day-panel active" data-day="1" role="tabpanel">
+  <p class="section-note" id="day-note">14 cards are in. Friday isn’t scored yet.</p>
+  <div class="day-panel" data-day="1" role="tabpanel">
     <div class="table-wrap">
       <table class="standings week">
         <thead><tr>
@@ -282,7 +328,25 @@ table.standings.season td.place-3 { background: #7a5840; color: #f6eadf; }
       </table>
     </div>
   </div>
-  <div class="day-panel" data-day="2" role="tabpanel"><p class="empty-day">Friday’s form isn’t up yet. The link will go on the row above once you have it.</p></div>
+  <div class="day-panel active" data-day="2" role="tabpanel">
+    <div class="table-wrap">
+      <table class="standings week">
+        <thead><tr>
+          <th>#</th><th class="player-head">Player</th>
+          <th class="points-head">Thu</th><th class="points-head">Fri</th><th class="points-head">Sat</th><th class="points-head">Sun</th><th class="points-head">Mon</th><th class="points-head">Total</th>
+          <th class="pending-head"><span class="pick-team">UConn</span><span class="pick-spread">+4.5</span></th>
+          <th class="pending-head"><span class="pick-team">Texas Tech</span><span class="pick-spread">+2.5</span></th>
+          <th class="pending-head"><span class="pick-team">Jax State</span><span class="pick-spread">+11.5</span></th>
+          <th class="pending-head"><span class="pick-team">La. Tech</span><span class="pick-spread">+3</span></th>
+          <th class="pending-head"><span class="pick-team">SDSU</span><span class="pick-spread">+17.5</span></th>
+          <th class="pending-head"><span class="pick-team">NDSU</span><span class="pick-spread">+9.5</span></th>
+        </tr></thead>
+        <tbody>
+<tr class="place-1"><td class="rank">1</td><td class="player">Wendel</td><td class="points">3</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">3</td><td class="pending-pick team-chip" style="background:#000E2F;color:#ffffff" title="UConn">UCONN</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#011E41;color:#ffffff" title="GA Southern">GASO</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr><tr class="place-1"><td class="rank">1</td><td class="player">Yaggy</td><td class="points">3</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">3</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Texas Tech">TTU</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr><tr class="place-2"><td class="rank">3</td><td class="player">Bohlman</td><td class="points">2</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">2</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Jax State">JSU</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr><tr class="place-2"><td class="rank">3</td><td class="player">Fins</td><td class="points">2</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">2</td><td class="pending-pick team-chip" style="background:#000E2F;color:#ffffff" title="UConn">UCONN</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Jax State">JSU</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#A6192E;color:#ffffff" title="San Diego State">SDSU</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr class="place-2"><td class="rank">3</td><td class="player">Logan</td><td class="points">2</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">2</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Jax State">JSU</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr class="place-2"><td class="rank">3</td><td class="player">Shawn</td><td class="points">2</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">2</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Texas Tech">TTU</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#011E41;color:#ffffff" title="GA Southern">GASO</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr><tr><td class="rank">7</td><td class="player">Burns</td><td class="points">1</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">1</td><td class="pending-pick team-chip" style="background:#000E2F;color:#ffffff" title="UConn">UCONN</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Texas Tech">TTU</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Jax State">JSU</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr><td class="rank">7</td><td class="player">Lindsey</td><td class="points">1</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">1</td><td class="pending-pick team-chip" style="background:#000E2F;color:#ffffff" title="UConn">UCONN</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#011E41;color:#ffffff" title="GA Southern">GASO</td><td class="pending-pick team-chip" style="background:#A6192E;color:#ffffff" title="San Diego State">SDSU</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr><td class="rank">7</td><td class="player">Max</td><td class="points">1</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">1</td><td class="pending-pick team-chip" style="background:#000E2F;color:#ffffff" title="UConn">UCONN</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr><tr><td class="rank">7</td><td class="player">Sam L</td><td class="points">1</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">1</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#A6192E;color:#ffffff" title="San Diego State">SDSU</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr><td class="rank">7</td><td class="player">Schmidt</td><td class="points">1</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">1</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#A6192E;color:#ffffff" title="San Diego State">SDSU</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr><td class="rank">12</td><td class="player">Abbo</td><td class="points">0</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">0</td><td class="pending-pick team-chip" style="background:#000E2F;color:#ffffff" title="UConn">UCONN</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Texas Tech">TTU</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#011E41;color:#ffffff" title="GA Southern">GASO</td><td class="pending-pick team-chip" style="background:#A6192E;color:#ffffff" title="San Diego State">SDSU</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr><tr><td class="rank">12</td><td class="player">Coach</td><td class="points">0</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">0</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Texas Tech">TTU</td><td class="pending-pick team-chip" style="background:#002D62;color:#ffffff" title="Liberty">LIB</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#BA0C2F;color:#ffffff" title="New Mexico">UNM</td></tr><tr><td class="rank">12</td><td class="player">Hank</td><td class="points">0</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points missed-pick">–</td><td class="points">0</td><td class="pending-pick team-chip" style="background:#E84A27;color:#ffffff" title="Illinois">ILL</td><td class="pending-pick team-chip" style="background:#FFFFFF;color:#CC0000" title="Utah">UTAH</td><td class="pending-pick team-chip" style="background:#CC0000;color:#ffffff" title="Jax State">JSU</td><td class="pending-pick team-chip" style="background:#002F8B;color:#ffffff" title="Louisiana Tech">LT</td><td class="pending-pick team-chip" style="background:#0033A0;color:#ffffff" title="Boise State">BOISE</td><td class="pending-pick team-chip" style="background:#0A5640;color:#FFC72C" title="North Dakota State">NDSU</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
   <div class="day-panel" data-day="3" role="tabpanel"><p class="empty-day">Saturday’s form isn’t up yet.</p></div>
   <div class="day-panel" data-day="4" role="tabpanel"><p class="empty-day">Sunday’s form isn’t up yet.</p></div>
   <div class="day-panel" data-day="5" role="tabpanel"><p class="empty-day">Monday’s form isn’t up yet.</p></div>
@@ -304,29 +368,36 @@ table.standings.season td.place-3 { background: #7a5840; color: #f6eadf; }
 </main>
 <script>
 const games = [
-  { name: "Chiefs at Rams", start: Date.parse("2026-12-03T20:15:00-05:00"), score: "Final 17–10" }
+  { name: "Jax State at Liberty", start: Date.parse("2026-12-04T18:00:00-05:00"), score: "" },
+  { name: "UConn at Illinois", start: Date.parse("2026-12-04T19:00:00-05:00"), score: "" },
+  { name: "La. Tech at GA Southern", start: Date.parse("2026-12-04T19:00:00-05:00"), score: "" },
+  { name: "Texas Tech vs Utah", start: Date.parse("2026-12-04T20:00:00-05:00"), score: "" },
+  { name: "SDSU at Boise State", start: Date.parse("2026-12-04T20:00:00-05:00"), score: "" },
+  { name: "NDSU at New Mexico", start: Date.parse("2026-12-04T21:00:00-05:00"), score: "" }
 ];
 const cards = [...document.querySelectorAll(".game")];
 const pad = (n) => String(n).padStart(2, "0");
 function tick() {
   const now = Date.now();
-  const next = games.find((game) => game.start > now);
+  const upcoming = games.filter((game) => game.start > now);
+  const nextTime = upcoming.length ? upcoming[0].start : null;
+  const nextGames = upcoming.filter((game) => game.start === nextTime);
   cards.forEach((card, index) => {
     const on = games[index].start <= now;
     card.classList.toggle("is-on", on);
-    card.classList.toggle("is-next", !on && games[index] === next);
+    card.classList.toggle("is-next", !on && games[index].start === nextTime);
     const game = games[index];
-    card.querySelector(".state").textContent = game.score || (on ? "Kicked off" : (game === next ? "Next kickoff" : ""));
+    card.querySelector(".state").textContent = game.score || (on ? "Kicked off" : (games[index].start === nextTime ? "Next kickoff" : ""));
   });
   const clock = document.getElementById("clock");
   const label = document.getElementById("clock-label");
-  if (!next) {
+  if (!nextGames.length) {
     clock.hidden = true;
-    label.textContent = "Final: Chiefs 17, Rams 10";
+    label.textContent = "Friday slate is underway";
     return;
   }
   clock.hidden = false;
-  let diff = next.start - now;
+  let diff = nextTime - now;
   const days = Math.floor(diff / 86400000);
   diff -= days * 86400000;
   const hours = Math.floor(diff / 3600000);
@@ -337,7 +408,7 @@ function tick() {
   document.getElementById("hh").textContent = pad(hours);
   document.getElementById("mm").textContent = pad(mins);
   document.getElementById("ss").textContent = pad(secs);
-  label.textContent = "Until " + next.name;
+  label.textContent = "Until " + nextGames.map((game) => game.name).join(" and ");
 }
 document.querySelectorAll(".day-tab").forEach((button) => {
   button.addEventListener("click", () => {
