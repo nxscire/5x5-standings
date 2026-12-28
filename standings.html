@@ -180,6 +180,18 @@ summary { cursor: pointer; font-weight: 700; }
 }
 #standings:not(:target), #standings:target + .christmas-intro { display: none; }
 #standings:focus { outline: 0; }
+.attendance-tabs .tab { background: #0b2521; color: var(--cream); border-color: #477166; }
+.attendance-tabs .tab.active { background: var(--gold); color: #0b2521; border-color: var(--gold); }
+.attendance-tabs .tab:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.attendance.active { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.attendance ul { list-style: none; padding: 0; margin: 0; background: #102c27; border: 1px solid #406356; border-radius: 14px; }
+.attendance li { display: flex; align-items: center; gap: 12px; font-weight: 700; padding: 10px 16px; }
+.attendance li + li { border-top: 1px solid #284b40; }
+.attendance li span { font-size: 1.1rem; color: #a6bfb6; }
+.attendance .submitted li span { color: #80ebac; }
+@media (max-width: 600px) {
+  .attendance.active { grid-template-columns: 1fr; gap: 0; }
+}
 .christmas-intro {
   position: relative; display: flex; flex-direction: column; align-items: center;
   justify-content: center; min-height: 100vh; min-height: 100svh; box-sizing: border-box; width: 100vw;
@@ -306,7 +318,7 @@ details:hover { border-color: var(--gold); }
 <div class="hero-copy">
 <p class="subtitle">5×5 Christmas Special</p>
 <h1>Merry Formas</h1>
-<p class="note">Week 14 · Day 4 of 7</p>
+<p class="note">Week 14 · Monday · Day 5</p>
 
 </div>
 <div class="hero-stats">
@@ -314,78 +326,53 @@ details:hover { border-color: var(--gold); }
 
 </div>
 </div>
-<section class="matchup-slate" aria-label="Game matchups"><article class="matchup-card" style="--away:#0085CA;--home:#FFB612">
-<h3>NFL · Sunday</h3>
-<p class="matchup-status">Final</p>
-<div class="matchup-teams"><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/car.png" alt="" width="44" height="44"><span>Panthers</span><span class="matchup-score">16</span></div><span class="matchup-versus">vs.</span><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/pit.png" alt="" width="44" height="44"><span>Steelers</span><span class="matchup-score">6</span></div></div>
-<p class="matchup-lines"><span>Panthers -3</span><span>O/U 42.5</span></p>
-</article>
-<article class="matchup-card" style="--away:#002244;--home:#125740">
-<h3>NFL · Sunday</h3>
-<p class="matchup-status">Final</p>
-<div class="matchup-teams"><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/ne.png" alt="" width="44" height="44"><span>Patriots</span><span class="matchup-score">0</span></div><span class="matchup-versus">vs.</span><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png" alt="" width="44" height="44"><span>Jets</span><span class="matchup-score">34</span></div></div>
-<p class="matchup-lines"><span>Patriots +2.5</span><span>QB fantasy points: Smith vs. DeVito</span></p>
-</article>
-<article class="matchup-card" style="--away:#311D00;--home:#241773">
-<h3>NFL · Sunday</h3>
-<p class="matchup-status">Final</p>
-<div class="matchup-teams"><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/cle.png" alt="" width="44" height="44"><span>Browns</span><span class="matchup-score">20</span></div><span class="matchup-versus">vs.</span><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/bal.png" alt="" width="44" height="44"><span>Ravens</span><span class="matchup-score">23</span></div></div>
-<p class="matchup-lines"><span>Browns +3</span><span>O/U 41.5</span></p>
-</article>
-<article class="matchup-card" style="--away:#AA0000;--home:#E31837">
-<h3>NFL · Sunday</h3>
-<p class="matchup-status">Final</p>
-<div class="matchup-teams"><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/sf.png" alt="" width="44" height="44"><span>49ers</span><span class="matchup-score">9</span></div><span class="matchup-versus">vs.</span><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/kc.png" alt="" width="44" height="44"><span>Chiefs</span><span class="matchup-score">20</span></div></div>
-<p class="matchup-lines"><span>49ers -2.5</span><span>Most TDs: Walker vs. McCaffrey</span></p>
-</article>
-<article class="matchup-card" style="--away:#006778;--home:#003594">
-<h3>Sunday Night Football</h3>
-<p class="matchup-status">Final</p>
-<div class="matchup-teams"><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/jax.png" alt="" width="44" height="44"><span>Jaguars</span><span class="matchup-score">30</span></div><span class="matchup-versus">vs.</span><div class="matchup-team"><img src="https://a.espncdn.com/i/teamlogos/nfl/500/dal.png" alt="" width="44" height="44"><span>Cowboys</span><span class="matchup-score">24</span></div></div>
-<p class="matchup-lines"><span>Jaguars -3.5</span><span>O/U 55.5</span></p>
-</article></section>
 
-<div id="week">
+<div class="tabs attendance-tabs" role="tablist" aria-label="Weekly picks">
+<button type="button" id="today-tab" class="tab active" role="tab" aria-selected="true" aria-controls="today" data-panel="today">Today</button>
+<button type="button" id="history-tab" class="tab" role="tab" aria-selected="false" aria-controls="week" data-panel="week">Prior days</button>
+</div>
+<section id="today" class="tab-panel active attendance" role="tabpanel" aria-labelledby="today-tab"><section class="submitted"><h2>Submitted · 9</h2><ul><li><span aria-hidden="true">✓</span>A. Soligon</li><li><span aria-hidden="true">✓</span>Abelman</li><li><span aria-hidden="true">✓</span>Burns</li><li><span aria-hidden="true">✓</span>Doherty</li><li><span aria-hidden="true">✓</span>Fins</li><li><span aria-hidden="true">✓</span>Roland</li><li><span aria-hidden="true">✓</span>Sam L</li><li><span aria-hidden="true">✓</span>Schmidt</li><li><span aria-hidden="true">✓</span>Wendel</li></ul></section><section class="waiting"><h2>Still waiting · 17</h2><ul><li><span aria-hidden="true">—</span>Abbo</li><li><span aria-hidden="true">—</span>ASIC</li><li><span aria-hidden="true">—</span>Ben S</li><li><span aria-hidden="true">—</span>Bminz</li><li><span aria-hidden="true">—</span>Bohlman</li><li><span aria-hidden="true">—</span>Coach</li><li><span aria-hidden="true">—</span>Dylan</li><li><span aria-hidden="true">—</span>E. Strout</li><li><span aria-hidden="true">—</span>Hank</li><li><span aria-hidden="true">—</span>Kyle J</li><li><span aria-hidden="true">—</span>Logan</li><li><span aria-hidden="true">—</span>Murph</li><li><span aria-hidden="true">—</span>Palafox</li><li><span aria-hidden="true">—</span>Sam S</li><li><span aria-hidden="true">—</span>Shawn</li><li><span aria-hidden="true">—</span>Tibaudo</li><li><span aria-hidden="true">—</span>Yaggy</li></ul></section></section>
+<div id="week" class="tab-panel" role="tabpanel" aria-labelledby="history-tab">
 <section class="standings-section">
 <h2>Standings</h2>
 <div class="table-wrap">
-<table class="standings wide-slate">
-<thead><tr><th>#</th><th class="player-head">Player</th><th class="form-head">Form 1</th><th class="form-head">Form 2</th><th class="form-head">Form 3</th><th class="form-head">Form 4</th><th class="points-head">Total</th><th class="resolved-head"><span class="pick-team">CAR</span><span class="pick-spread">-3</span></th><th class="resolved-head">O/U 42.5</th><th class="resolved-head"><span class="pick-team">NE</span><span class="pick-spread">+2.5</span></th><th class="resolved-head">QB fantasy</th><th class="void-head"><span class="pick-team">CLE</span><span class="pick-spread">+3</span></th><th class="resolved-head">O/U 41.5</th><th class="resolved-head"><span class="pick-team">SF</span><span class="pick-spread">-2.5</span></th><th class="resolved-head">Most TDs</th><th class="resolved-head"><span class="pick-team">JAX</span><span class="pick-spread">-3.5</span></th><th class="resolved-head">O/U 55.5</th></tr></thead>
+<table class="standings">
+<thead><tr><th>#</th><th class="player-head">Player</th><th class="form-head">Christmas Eve</th><th class="form-head">Christmas Day</th><th class="form-head">Boxing Day</th><th class="form-head">Sunday</th><th class="points-head">Total</th></tr></thead>
 <tbody>
-<tr><td class="rank">1</td><td class="player">ASIC</td><td class="form-score">3</td><td class="form-score">11</td><td class="form-score">6</td><td class="form-score">6</td><td class="points">26</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">2</td><td class="player">Abelman</td><td class="form-score">1</td><td class="form-score">11</td><td class="form-score">7</td><td class="form-score">5</td><td class="points">24</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">3</td><td class="player">A. Soligon</td><td class="form-score">1</td><td class="form-score">8</td><td class="form-score">9</td><td class="form-score">5</td><td class="points">23</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-miss">OVER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">4</td><td class="player">Burns</td><td class="form-score">0</td><td class="form-score">10</td><td class="form-score">8</td><td class="form-score">5</td><td class="points">23</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">5</td><td class="player">Palafox</td><td class="form-score">1</td><td class="form-score">12</td><td class="form-score">6</td><td class="form-score">4</td><td class="points">23</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">6</td><td class="player">Ben S</td><td class="form-score">2</td><td class="form-score">10</td><td class="form-score">5</td><td class="form-score">5</td><td class="points">22</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">7</td><td class="player">Roland</td><td class="form-score">1</td><td class="form-score">10</td><td class="form-score">4</td><td class="form-score">7</td><td class="points">22</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">8</td><td class="player">E. Strout</td><td class="form-score">2</td><td class="form-score">9</td><td class="form-score">6</td><td class="form-score">4</td><td class="points">21</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">9</td><td class="player">Schmidt</td><td class="form-score">2</td><td class="form-score">8</td><td class="form-score">5</td><td class="form-score">6</td><td class="points">21</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">10</td><td class="player">Wendel</td><td class="form-score">1</td><td class="form-score">8</td><td class="form-score">6</td><td class="form-score">6</td><td class="points">21</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-miss">OVER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">11</td><td class="player">Bohlman</td><td class="form-score">2</td><td class="form-score">7</td><td class="form-score">6</td><td class="form-score">5</td><td class="points">20</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">12</td><td class="player">Doherty</td><td class="form-score">1</td><td class="form-score">10</td><td class="form-score">5</td><td class="form-score">4</td><td class="points">20</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">13</td><td class="player">Sam L</td><td class="form-score">3</td><td class="form-score">11</td><td class="form-score">3</td><td class="form-score">3</td><td class="points">20</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">14</td><td class="player">Bminz</td><td class="form-score">1</td><td class="form-score">7</td><td class="form-score">7</td><td class="form-score">4</td><td class="points">19</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">15</td><td class="player">Fins</td><td class="form-score">1</td><td class="form-score">7</td><td class="form-score">4</td><td class="form-score">7</td><td class="points">19</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-hit">NYJ</td><td class="pending-pick pick-hit">SMITH</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">16</td><td class="player">Sam S</td><td class="form-score">1</td><td class="form-score">9</td><td class="form-score">6</td><td class="form-score">3</td><td class="points">19</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">17</td><td class="player">Dylan</td><td class="form-score">3</td><td class="form-score">8</td><td class="form-score">3</td><td class="form-score">4</td><td class="points">18</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-miss">OVER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">18</td><td class="player">Abbo</td><td class="form-score">1</td><td class="form-score">9</td><td class="form-score">4</td><td class="form-score">3</td><td class="points">17</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">19</td><td class="player">Coach</td><td class="form-score">3</td><td class="form-score">7</td><td class="form-score">3</td><td class="form-score">4</td><td class="points">17</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-hit">KC</td><td class="pending-pick pick-hit">Walker</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">20</td><td class="player">Hank</td><td class="form-score">1</td><td class="form-score">9</td><td class="form-score">4</td><td class="form-score">2</td><td class="points">16</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">21</td><td class="player">Kyle J</td><td class="form-score">0</td><td class="form-score">9</td><td class="form-score">4</td><td class="form-score">1</td><td class="points">14</td><td class="pending-pick pick-miss">PIT</td><td class="pending-pick pick-miss">OVER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">22</td><td class="player">Logan</td><td class="form-score">1</td><td class="form-score">7</td><td class="form-score">4</td><td class="form-score">2</td><td class="points">14</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-miss">OVER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">23</td><td class="player">Tibaudo</td><td class="form-score">0</td><td class="form-score">6</td><td class="form-score">4</td><td class="form-score">4</td><td class="points">14</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-hit">OVER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
-<tr><td class="rank">24</td><td class="player">Shawn</td><td class="form-score">0</td><td class="form-score">8</td><td class="form-score">4</td><td class="form-score">1</td><td class="points">13</td><td class="no-pick" colspan="10">No pick</td></tr>
-<tr><td class="rank">25</td><td class="player">Yaggy</td><td class="form-score">3</td><td class="form-score">5</td><td class="form-score">2</td><td class="form-score">3</td><td class="points">13</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-miss">DAL</td><td class="pending-pick pick-hit">UNDER</td></tr>
-<tr><td class="rank">26</td><td class="player">Murph</td><td class="form-score">0</td><td class="form-score">5</td><td class="form-score">4</td><td class="form-score">3</td><td class="points">12</td><td class="pending-pick pick-hit">CAR</td><td class="pending-pick pick-hit">UNDER</td><td class="pending-pick pick-miss">NE</td><td class="pending-pick pick-miss">DeVITO</td><td class="pending-pick pick-void">Push</td><td class="pending-pick pick-miss">UNDER</td><td class="pending-pick pick-miss">SF</td><td class="pending-pick pick-miss">McCaffrey</td><td class="pending-pick pick-hit">JAX</td><td class="pending-pick pick-miss">OVER</td></tr>
+<tr><td class="rank">1</td><td class="player">ASIC</td><td class="form-score">3</td><td class="form-score">11</td><td class="form-score">6</td><td class="form-score">6</td><td class="points">26</td></tr>
+<tr><td class="rank">2</td><td class="player">Abelman</td><td class="form-score">1</td><td class="form-score">11</td><td class="form-score">7</td><td class="form-score">5</td><td class="points">24</td></tr>
+<tr><td class="rank">3</td><td class="player">A. Soligon</td><td class="form-score">1</td><td class="form-score">8</td><td class="form-score">9</td><td class="form-score">5</td><td class="points">23</td></tr>
+<tr><td class="rank">4</td><td class="player">Burns</td><td class="form-score">0</td><td class="form-score">10</td><td class="form-score">8</td><td class="form-score">5</td><td class="points">23</td></tr>
+<tr><td class="rank">5</td><td class="player">Palafox</td><td class="form-score">1</td><td class="form-score">12</td><td class="form-score">6</td><td class="form-score">4</td><td class="points">23</td></tr>
+<tr><td class="rank">6</td><td class="player">Ben S</td><td class="form-score">2</td><td class="form-score">10</td><td class="form-score">5</td><td class="form-score">5</td><td class="points">22</td></tr>
+<tr><td class="rank">7</td><td class="player">Roland</td><td class="form-score">1</td><td class="form-score">10</td><td class="form-score">4</td><td class="form-score">7</td><td class="points">22</td></tr>
+<tr><td class="rank">8</td><td class="player">E. Strout</td><td class="form-score">2</td><td class="form-score">9</td><td class="form-score">6</td><td class="form-score">4</td><td class="points">21</td></tr>
+<tr><td class="rank">9</td><td class="player">Schmidt</td><td class="form-score">2</td><td class="form-score">8</td><td class="form-score">5</td><td class="form-score">6</td><td class="points">21</td></tr>
+<tr><td class="rank">10</td><td class="player">Wendel</td><td class="form-score">1</td><td class="form-score">8</td><td class="form-score">6</td><td class="form-score">6</td><td class="points">21</td></tr>
+<tr><td class="rank">11</td><td class="player">Bohlman</td><td class="form-score">2</td><td class="form-score">7</td><td class="form-score">6</td><td class="form-score">5</td><td class="points">20</td></tr>
+<tr><td class="rank">12</td><td class="player">Doherty</td><td class="form-score">1</td><td class="form-score">10</td><td class="form-score">5</td><td class="form-score">4</td><td class="points">20</td></tr>
+<tr><td class="rank">13</td><td class="player">Sam L</td><td class="form-score">3</td><td class="form-score">11</td><td class="form-score">3</td><td class="form-score">3</td><td class="points">20</td></tr>
+<tr><td class="rank">14</td><td class="player">Bminz</td><td class="form-score">1</td><td class="form-score">7</td><td class="form-score">7</td><td class="form-score">4</td><td class="points">19</td></tr>
+<tr><td class="rank">15</td><td class="player">Fins</td><td class="form-score">1</td><td class="form-score">7</td><td class="form-score">4</td><td class="form-score">7</td><td class="points">19</td></tr>
+<tr><td class="rank">16</td><td class="player">Sam S</td><td class="form-score">1</td><td class="form-score">9</td><td class="form-score">6</td><td class="form-score">3</td><td class="points">19</td></tr>
+<tr><td class="rank">17</td><td class="player">Dylan</td><td class="form-score">3</td><td class="form-score">8</td><td class="form-score">3</td><td class="form-score">4</td><td class="points">18</td></tr>
+<tr><td class="rank">18</td><td class="player">Abbo</td><td class="form-score">1</td><td class="form-score">9</td><td class="form-score">4</td><td class="form-score">3</td><td class="points">17</td></tr>
+<tr><td class="rank">19</td><td class="player">Coach</td><td class="form-score">3</td><td class="form-score">7</td><td class="form-score">3</td><td class="form-score">4</td><td class="points">17</td></tr>
+<tr><td class="rank">20</td><td class="player">Hank</td><td class="form-score">1</td><td class="form-score">9</td><td class="form-score">4</td><td class="form-score">2</td><td class="points">16</td></tr>
+<tr><td class="rank">21</td><td class="player">Kyle J</td><td class="form-score">0</td><td class="form-score">9</td><td class="form-score">4</td><td class="form-score">1</td><td class="points">14</td></tr>
+<tr><td class="rank">22</td><td class="player">Logan</td><td class="form-score">1</td><td class="form-score">7</td><td class="form-score">4</td><td class="form-score">2</td><td class="points">14</td></tr>
+<tr><td class="rank">23</td><td class="player">Tibaudo</td><td class="form-score">0</td><td class="form-score">6</td><td class="form-score">4</td><td class="form-score">4</td><td class="points">14</td></tr>
+<tr><td class="rank">24</td><td class="player">Shawn</td><td class="form-score">0</td><td class="form-score">8</td><td class="form-score">4</td><td class="form-score">1</td><td class="points">13</td></tr>
+<tr><td class="rank">25</td><td class="player">Yaggy</td><td class="form-score">3</td><td class="form-score">5</td><td class="form-score">2</td><td class="form-score">3</td><td class="points">13</td></tr>
+<tr><td class="rank">26</td><td class="player">Murph</td><td class="form-score">0</td><td class="form-score">5</td><td class="form-score">4</td><td class="form-score">3</td><td class="points">12</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 <section class="form-results">
-<h2>Form Results</h2>
+<h2>Daily results</h2>
 <details>
-<summary>Form 1 — 26 of 26 submitted</summary>
+<summary>Christmas Eve — 26 of 26 submitted</summary>
 <h3>Results</h3>
 <ul class="results">
 <li>Texans -6.5 @ Eagles: <strong>PHI</strong></li>
@@ -428,7 +415,7 @@ Anytime TD - multiple players can score: <strong>Tank Bigsby</strong></li>
 </tbody></table></div>
 </details>
 <details>
-<summary>Form 2 — 25 of 26 submitted</summary>
+<summary>Christmas Day — 25 of 26 submitted</summary>
 <h3>Results</h3>
 <ul class="results">
 <li>Spurs -4.5 @ Knicks: <strong>NYK</strong></li>
@@ -488,7 +475,7 @@ Anytime TD - only one correct answer: <strong>Both players score</strong></li>
 </tbody></table></div>
 </details>
 <details>
-<summary>Form 3 — 26 of 26 submitted</summary>
+<summary>Boxing Day — 26 of 26 submitted</summary>
 <h3>Results</h3>
 <ul class="results">
 <li>Pinestripe Bowl: Virginia +2.5 vs. Northwestern: <strong>Northwestern</strong></li>
@@ -538,7 +525,7 @@ Will any player in the CIN/IND game score 2+ TDs?: <strong>YES</strong></li>
 </tbody></table></div>
 </details>
 <details>
-<summary>Form 4 — 25 of 26 submitted</summary>
+<summary>Sunday — 25 of 26 submitted</summary>
 <h3>Results</h3>
 <ul class="results">
 <li>Panthers -3 @ Steelers: <strong>CAR</strong></li>
@@ -615,6 +602,27 @@ Push = Monday backfill: <strong>Walker</strong></li>
 </picture>
 <span class="enter-button">View standings <span aria-hidden="true">→</span></span>
 </a>
-
+<script>
+document.querySelectorAll(".tab").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((tab) => {
+      const on = tab === button;
+      tab.classList.toggle("active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === button.dataset.panel);
+    });
+    if (!button.dataset.title) return;
+    const title = document.querySelector("h1");
+    const note = document.querySelector(".hero .note");
+    const count = document.querySelector(".stat strong");
+    if (title) title.textContent = button.dataset.title || "";
+    if (note) note.textContent = button.dataset.note || "";
+    if (count) count.textContent = button.dataset.players || "";
+    if (button.dataset.title) document.title = button.dataset.title;
+  });
+});
+</script>
 </body>
 </html>
